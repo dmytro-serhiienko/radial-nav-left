@@ -1,8 +1,11 @@
 :root {
-  --theme: rgb(100, 181, 246);
-  --background: rgb(45, 50, 64);
-  --small-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.08);
-  --large-shadow: 0 0 20px 4px rgba(0, 0, 0, 0.15);
+  --theme: rgb(94, 234, 212);
+  --background: rgb(6, 11, 22);
+  --surface: rgb(18, 27, 46);
+  --surface-hover: rgb(24, 38, 63);
+  --on-surface: rgb(225, 236, 255);
+  --small-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0.75);
+  --large-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.85);
 }
 
 * {
@@ -12,13 +15,25 @@
 }
 
 body {
+  background-color: var(--background);
   margin: 0;
   overflow: hidden;
   padding: 0;
 }
 
 #app {
-  background-color: var(--background);
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(124, 88, 255, 0.18),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 78% 82%,
+      rgba(53, 227, 194, 0.14),
+      transparent 45%
+    ),
+    var(--background);
   height: 100vh;
   overflow: hidden;
   position: relative;
@@ -26,8 +41,8 @@ body {
 }
 
 #menu-toggle {
-  background-color: #fff;
-  border: none;
+  background-color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 8vh;
   bottom: 0;
   box-shadow: var(--small-shadow);
@@ -41,7 +56,7 @@ body {
 }
 
 #menu-toggle:hover {
-  background-color: rgb(240, 240, 240);
+  background-color: var(--surface-hover);
 }
 
 #menu-toggle i {
@@ -81,7 +96,7 @@ body {
 }
 
 #menu-background {
-  background-color: var(--theme);
+  background: linear-gradient(145deg, rgb(67, 113, 255), rgb(63, 212, 194));
   border-bottom-right-radius: 100%;
   border-top-right-radius: 100%;
   box-shadow: var(--large-shadow);
@@ -93,8 +108,8 @@ body {
 }
 
 #menu-background::before {
-  background-color: rgba(100, 181, 246, 0.05);
-  border: 1px solid rgba(100, 181, 246, 0.2);
+  background-color: rgba(145, 166, 255, 0.08);
+  border: 1px solid rgba(145, 166, 255, 0.3);
   border-bottom-right-radius: 100%;
   border-top-right-radius: 100%;
   content: "";
@@ -117,10 +132,10 @@ body {
   border-radius: 500px;
   background: radial-gradient(
     circle at 28% 30%,
-    rgb(255, 255, 255) 0%,
-    rgb(208, 236, 255) 25%,
-    rgb(108, 184, 246) 58%,
-    rgb(38, 98, 167) 100%
+    rgb(206, 255, 248) 0%,
+    rgb(122, 238, 224) 26%,
+    rgb(66, 125, 255) 60%,
+    rgb(21, 42, 96) 100%
   );
   box-shadow: var(--large-shadow);
   display: block;
@@ -148,7 +163,8 @@ body {
 
 .menu-quick-option {
   align-items: center;
-  background-color: #fff;
+  background-color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 8vh;
   box-shadow: var(--small-shadow);
   cursor: pointer;
@@ -167,7 +183,7 @@ body {
 }
 
 .menu-quick-option:hover {
-  background-color: rgb(240, 240, 240);
+  background-color: var(--surface-hover);
 }
 
 .menu-quick-option:first-of-type {
@@ -198,10 +214,10 @@ body {
 }
 
 .tooltip {
-  background-color: rgb(30, 30, 30);
+  background-color: var(--surface-hover);
   border-radius: 0.5vh;
   box-shadow: 0 0 1vh 0.25vh rgba(0, 0, 0, 0.08);
-  color: #fff;
+  color: var(--on-surface);
   font-size: 1em;
   opacity: 0;
   padding: 1vh;
@@ -249,7 +265,7 @@ body {
 }
 
 .menu-full-option:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(120, 141, 255, 0.16);
 }
 
 .menu-full-option:first-of-type,
@@ -279,7 +295,7 @@ body {
 
 .menu-full-option i,
 .menu-full-option .label {
-  color: #fff;
+  color: var(--on-surface);
   font-size: 1.5vh;
   height: 2vh;
   line-height: 2vh;
