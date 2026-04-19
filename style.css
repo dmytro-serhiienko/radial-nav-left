@@ -1,0 +1,352 @@
+:root {
+  --theme: rgb(100, 181, 246);
+  --background: rgb(45, 50, 64);
+  --small-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.08);
+  --large-shadow: 0 0 20px 4px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Rubik", sans-serif;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+#app {
+  background-color: var(--background);
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  width: 100vw;
+}
+
+#menu-toggle {
+  background-color: #fff;
+  border: none;
+  border-radius: 8vh;
+  bottom: 0;
+  box-shadow: var(--small-shadow);
+  cursor: pointer;
+  height: 8vh;
+  left: 0;
+  margin: 2vh;
+  position: fixed;
+  width: 8vh;
+  z-index: 3;
+}
+
+#menu-toggle:hover {
+  background-color: rgb(240, 240, 240);
+}
+
+#menu-toggle i {
+  color: var(--theme);
+  font-size: 2vh;
+  height: 3vh;
+  line-height: 3vh;
+  text-align: center;
+  width: 3vh;
+}
+
+#menu {
+  height: 100vh;
+  opacity: 0;
+  position: absolute;
+  transform: translateX(-50%);
+  transition:
+    opacity 250ms,
+    transform 250ms;
+  transition-delay: 300ms;
+  width: 40vh;
+}
+
+#menu.toggled {
+  opacity: 1;
+  transform: translateX(0%);
+  transition-delay: 0ms;
+}
+
+#menu-background-wrapper {
+  height: 100vh;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 40vh;
+  z-index: 1;
+}
+
+#menu-background {
+  background-color: var(--theme);
+  border-bottom-right-radius: 100%;
+  border-top-right-radius: 100%;
+  box-shadow: var(--large-shadow);
+  height: 200vh;
+  position: absolute;
+  right: 0;
+  top: -50vh;
+  width: 200vh;
+}
+
+#menu-background::before {
+  background-color: rgba(100, 181, 246, 0.05);
+  border: 1px solid rgba(100, 181, 246, 0.2);
+  border-bottom-right-radius: 100%;
+  border-top-right-radius: 100%;
+  content: "";
+  height: 120%;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-100%, -50%);
+  transition: transform 250ms;
+  width: 120%;
+  z-index: -1;
+}
+
+#menu.toggled #menu-background::before {
+  transform: translate(-50%, -50%);
+  transition-delay: 200ms;
+}
+
+#menu-profile-image {
+  border-radius: 500px;
+  background: radial-gradient(
+    circle at 28% 30%,
+    rgb(255, 255, 255) 0%,
+    rgb(208, 236, 255) 25%,
+    rgb(108, 184, 246) 58%,
+    rgb(38, 98, 167) 100%
+  );
+  box-shadow: var(--large-shadow);
+  display: block;
+  height: 40vh;
+  left: 0;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 40vh;
+  z-index: 2;
+}
+
+#menu-quick-options {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 40vh;
+  justify-content: space-around;
+  position: absolute;
+  top: 50%;
+  transform: translate(100%, -50%);
+  width: 20vh;
+  z-index: 3;
+}
+
+.menu-quick-option {
+  align-items: center;
+  background-color: #fff;
+  border-radius: 8vh;
+  box-shadow: var(--small-shadow);
+  cursor: pointer;
+  display: flex;
+  height: 8vh;
+  justify-content: center;
+  opacity: 0;
+  padding: 0;
+  position: relative;
+  text-decoration: none;
+  transform: translateX(-30%) scale(0.25);
+  transition:
+    opacity 150ms,
+    transform 150ms;
+  width: 8vh;
+}
+
+.menu-quick-option:hover {
+  background-color: rgb(240, 240, 240);
+}
+
+.menu-quick-option:first-of-type {
+  transform: translate(-80%, 30%) scale(0.5);
+}
+
+.menu-quick-option:last-of-type {
+  transform: translate(-80%, -30%) scale(0.5);
+}
+
+#menu.toggled .menu-quick-option {
+  opacity: 1;
+  transform: translateX(0%);
+}
+
+#menu.toggled .menu-quick-option:first-of-type,
+#menu.toggled .menu-quick-option:last-of-type {
+  transform: translateX(-50%);
+}
+
+.menu-quick-option i {
+  color: var(--theme);
+  font-size: 2vh;
+  height: 3vh;
+  line-height: 3vh;
+  text-align: center;
+  width: 3vh;
+}
+
+.tooltip {
+  background-color: rgb(30, 30, 30);
+  border-radius: 0.5vh;
+  box-shadow: 0 0 1vh 0.25vh rgba(0, 0, 0, 0.08);
+  color: #fff;
+  font-size: 1em;
+  opacity: 0;
+  padding: 1vh;
+  pointer-events: none;
+  position: absolute;
+  right: -1vh;
+  transform: translateX(90%);
+  transition:
+    opacity 250ms,
+    transform 250ms;
+}
+
+.menu-quick-option:hover .tooltip {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+#menu-full-options {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  height: 60vh;
+  justify-content: space-around;
+  left: 44vh;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20vh;
+  z-index: 2;
+}
+
+.menu-full-option {
+  align-items: center;
+  border-radius: 0.5vh;
+  cursor: pointer;
+  display: flex;
+  gap: 1vh;
+  opacity: 0;
+  padding: 1vh;
+  text-decoration: none;
+  transform: translateX(-2vh);
+  transition:
+    opacity 150ms,
+    transform 150ms;
+}
+
+.menu-full-option:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-full-option:first-of-type,
+.menu-full-option:last-of-type {
+  transform: translateX(-6vh);
+}
+
+.menu-full-option:nth-of-type(2),
+.menu-full-option:nth-of-type(4) {
+  transform: translateX(-4vh);
+}
+
+#menu.toggled .menu-full-option {
+  opacity: 1;
+  transform: translateX(-0.5vh);
+}
+
+#menu.toggled .menu-full-option:first-of-type,
+#menu.toggled .menu-full-option:last-of-type {
+  transform: translateX(-4vh);
+}
+
+#menu.toggled .menu-full-option:nth-of-type(2),
+#menu.toggled .menu-full-option:nth-of-type(4) {
+  transform: translateX(-2vh);
+}
+
+.menu-full-option i,
+.menu-full-option .label {
+  color: #fff;
+  font-size: 1.5vh;
+  height: 2vh;
+  line-height: 2vh;
+}
+
+#menu:not(.toggled) .menu-quick-option,
+#menu:not(.toggled) .menu-full-option {
+  pointer-events: none;
+}
+
+@media (max-width: 1200px) {
+  #menu {
+    width: 30vh;
+  }
+
+  #menu-background-wrapper {
+    width: 30vh;
+  }
+
+  #menu-profile-image {
+    height: 30vh;
+    width: 30vh;
+  }
+
+  #menu-quick-options {
+    width: 15vh;
+  }
+
+  #menu-full-options {
+    left: 34vh;
+  }
+}
+
+@media (max-width: 800px) {
+  #menu {
+    width: 25vh;
+  }
+
+  #menu-background-wrapper {
+    width: 25vh;
+  }
+
+  #menu-profile-image {
+    height: 25vh;
+    width: 25vh;
+  }
+
+  #menu-quick-options {
+    width: 12.5vh;
+  }
+
+  .menu-quick-option {
+    height: 7vh;
+    width: 7vh;
+  }
+
+  #menu-full-options {
+    left: 29vh;
+  }
+}
+
+@media (prefers-reduced-motion) {
+  #menu,
+  .menu-quick-option,
+  .menu-full-option,
+  #menu-background::before,
+  .tooltip {
+    transition: none;
+  }
+}
